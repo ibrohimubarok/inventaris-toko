@@ -83,7 +83,7 @@ Buka `http://127.0.0.1:8000` di browser.
 ## Roadmap
 
 - [x] Tahap 1: Setup proyek Laravel dan koneksi database
-- [ ] Tahap 2: Login admin (autentikasi dan middleware)
+- [x] Tahap 2: Login admin (autentikasi dan middleware)
 - [ ] Tahap 3: CRUD kategori
 - [ ] Tahap 4: CRUD barang
 - [ ] Tahap 5: Stok masuk dan keluar

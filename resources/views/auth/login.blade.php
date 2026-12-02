@@ -19,7 +19,7 @@
                         <label for="email" class="form-label">Email</label>
                         <input type="email" name="email" id="email"
                                class="form-control @error('email') is-invalid @enderror"
-                               value="{{ old('email') }}" required autofocus>
+                               value="{{ (string) old('email') }}" required autofocus>
                         @error('email')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror

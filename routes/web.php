@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 
 
 Route::get('/', function () {
@@ -16,4 +17,5 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::resource('categories', CategoryController::class)->except(['show']);
 });

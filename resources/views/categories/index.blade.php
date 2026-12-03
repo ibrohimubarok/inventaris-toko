@@ -31,6 +31,14 @@
                             <td>{{ $category->description ?? '-' }}</td>
                             <td>
                                 <a href="{{ route('categories.edit', $category) }}" class="btn btn-sm btn-warning">Ubah</a>
+
+                                <form action="{{ route('categories.destroy', $category) }}" method="POST"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Hapus kategori {{ $category->name }}?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     @empty

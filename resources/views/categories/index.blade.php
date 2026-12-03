@@ -29,7 +29,9 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $category->name }}</td>
                             <td>{{ $category->description ?? '-' }}</td>
-                            <td>-</td>
+                            <td>
+                                <a href="{{ route('categories.edit', $category) }}" class="btn btn-sm btn-warning">Ubah</a>
+                            </td>
                         </tr>
                     @empty
                         <tr>

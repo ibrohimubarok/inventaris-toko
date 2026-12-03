@@ -3,6 +3,10 @@
 @section('title', 'Kategori')
 
 @section('content')
+    @if (session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3 class="mb-0">Kategori</h3>
         <a href="{{ route('categories.create') }}" class="btn btn-primary">Tambah Kategori</a>

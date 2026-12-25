@@ -14,7 +14,7 @@
                     <label for="name" class="form-label">Nama</label>
                     <input type="text" name="name" id="name"
                            class="form-control @error('name') is-invalid @enderror"
-                           value="{{ old('name') }}" required autofocus>
+                           value="{{ (string) old('name') }}" required autofocus>
                     @error('name')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -23,7 +23,7 @@
                 <div class="mb-3">
                     <label for="description" class="form-label">Deskripsi (opsional)</label>
                     <textarea name="description" id="description" rows="3"
-                              class="form-control @error('description') is-invalid @enderror">{{ old('description') }}</textarea>
+                              class="form-control @error('description') is-invalid @enderror">{{ (string) old('description') }}</textarea>
                     @error('description')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror

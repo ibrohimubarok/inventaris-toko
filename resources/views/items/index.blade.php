@@ -3,10 +3,6 @@
 @section('title', 'Barang')
 
 @section('content')
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3 class="mb-0">Barang</h3>
         <a href="{{ route('items.create') }}" class="btn btn-primary">Tambah Barang</a>
@@ -42,6 +38,14 @@
                             </td>
                             <td>
                                 <a href="{{ route('items.edit', $item) }}" class="btn btn-sm btn-warning">Ubah</a>
+
+                                <form action="{{ route('items.destroy', $item) }}" method="POST"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Hapus barang {{ $item->name }}?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     @empty

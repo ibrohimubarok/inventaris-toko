@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kategori')
+@section('title', 'Category')
 
 @section('content')
     @if (session('success'))
@@ -8,7 +8,7 @@
     @endif
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3 class="mb-0">Kategori</h3>
+        <h3 class="mb-0">Category</h3>
         <a href="{{ route('categories.create') }}" class="btn btn-primary">Tambah Kategori</a>
     </div>
 

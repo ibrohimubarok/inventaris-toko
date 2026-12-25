@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Item;
 use App\Models\Category;
+use Illuminate\Validation\Rule;
 
 class ItemController extends Controller
 {
@@ -59,17 +60,35 @@ class ItemController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Item $item)
     {
-        //
+        $categories = Category::orderBy('name')->get();
+
+        return view('items.edit', compact('item', 'categories'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Item $item)
     {
-        //
+        $validated = $request->validate([
+            'category_id' => ['required', 'exists:categories,id'],
+            'code' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('items', 'code')->ignore($item->id),
+            ],
+            'name' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'integer', 'min:0'],
+            'min_stock' => ['required', 'integer', 'min:0'],
+        ]);
+
+        $item->update($validated);
+
+        return redirect()->route('items.index')
+            ->with('success', 'Barang berhasil diperbarui.');
     }
 
     /**

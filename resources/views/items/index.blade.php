@@ -40,7 +40,9 @@
                                     <span class="badge bg-danger">Menipis</span>
                                 @endif
                             </td>
-                            <td>-</td>
+                            <td>
+                                <a href="{{ route('items.edit', $item) }}" class="btn btn-sm btn-warning">Ubah</a>
+                            </td>
                         </tr>
                     @empty
                         <tr>

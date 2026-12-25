@@ -21,6 +21,10 @@
                         <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}"
                            href="{{ route('categories.index') }}">Category</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('items.*') ? 'active' : '' }}"
+                           href="{{ route('items.index') }}">Item</a>
+                    </li>
                 </ul>
 
                 <form method="POST" action="/logout" class="d-flex align-items-center gap-3 mb-0">

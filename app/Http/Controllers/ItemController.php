@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Item;
+use App\Models\Category;
 
 class ItemController extends Controller
 {
@@ -22,7 +23,9 @@ class ItemController extends Controller
      */
     public function create()
     {
-        //
+        $categories = Category::orderBy('name')->get();
+
+        return view('items.create', compact('categories'));
     }
 
     /**
@@ -30,7 +33,19 @@ class ItemController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'category_id' => ['required', 'exists:categories,id'],
+            'code' => ['required', 'string', 'max:50', 'unique:items,code'],
+            'name' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'integer', 'min:0'],
+            'stock' => ['required', 'integer', 'min:0'],
+            'min_stock' => ['required', 'integer', 'min:0'],
+        ]);
+
+        Item::create($validated);
+
+        return redirect()->route('items.index')
+            ->with('success', 'Barang berhasil ditambahkan.');
     }
 
     /**

@@ -94,8 +94,11 @@ class ItemController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Item $item)
     {
-        //
+        $item->delete();
+
+        return redirect()->route('items.index')
+            ->with('success', 'Barang berhasil dihapus.');
     }
 }

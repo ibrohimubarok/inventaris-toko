@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\StockMovementController;
+use App\Http\Controllers\ReportController;
 
 
 Route::get('/', function () {
@@ -26,4 +27,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/stock/out', [StockMovementController::class, 'createOut'])->name('stock.out.create');
     Route::post('/stock/out', [StockMovementController::class, 'storeOut'])->name('stock.out.store');
     Route::get('/stock/history', [StockMovementController::class, 'index'])->name('stock.history');
+    Route::get('/reports/low-stock', [ReportController::class, 'lowStock'])->name('reports.low-stock');
 });

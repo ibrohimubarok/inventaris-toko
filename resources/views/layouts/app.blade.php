@@ -33,6 +33,10 @@
                         <a class="nav-link {{ request()->routeIs('stock.out.*') ? 'active' : '' }}"
                            href="{{ route('stock.out.create') }}">Stok Keluar</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('stock.history') ? 'active' : '' }}"
+                           href="{{ route('stock.history') }}">Riwayat</a>
+                    </li>
                 </ul>
 
                 <form method="POST" action="/logout" class="d-flex align-items-center gap-3 mb-0">

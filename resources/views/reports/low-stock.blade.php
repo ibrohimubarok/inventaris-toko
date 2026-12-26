@@ -5,10 +5,16 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3 class="mb-0">Laporan Stok Menipis</h3>
-        <span class="badge bg-danger fs-6">{{ $items->count() }} barang</span>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-danger fs-6">{{ $items->count() }} barang</span>
+            <button type="button" onclick="window.print()"
+                    class="btn btn-outline-secondary btn-sm d-print-none">Cetak</button>
+        </div>
     </div>
 
-    <form method="GET" action="{{ route('reports.low-stock') }}" class="row g-2 mb-3">
+    <p class="d-none d-print-block">Dicetak: {{ now()->format('d/m/Y H:i') }}</p>
+
+    <form method="GET" action="{{ route('reports.low-stock') }}" class="row g-2 mb-3 d-print-none">
         <div class="col-md-4">
             <select name="category_id" class="form-select" onchange="this.form.submit()">
                 <option value="">Semua kategori</option>
@@ -34,7 +40,7 @@
                         <th class="text-end">Stok</th>
                         <th class="text-end">Batas</th>
                         <th>Status</th>
-                        <th style="width: 120px;">Aksi</th>
+                        <th class="d-print-none" style="width: 120px;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -53,14 +59,14 @@
                                     <span class="badge bg-warning text-dark">Menipis</span>
                                 @endif
                             </td>
-                            <td>
+                            <td class="d-print-none">
                                 <a href="{{ route('stock.in.create', ['item' => $item->id]) }}"
                                    class="btn btn-sm btn-success">Stok Masuk</a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center text-muted">
+                            <td colspan="7" class="text-center text-muted">
                                 Tidak ada barang dengan stok menipis.
                             </td>
                         </tr>

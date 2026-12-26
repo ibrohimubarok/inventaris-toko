@@ -25,6 +25,10 @@
                         <a class="nav-link {{ request()->routeIs('items.*') ? 'active' : '' }}"
                            href="{{ route('items.index') }}">Item</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('stock.in.*') ? 'active' : '' }}"
+                           href="{{ route('stock.in.create') }}">Stok Masuk</a>
+                    </li>
                 </ul>
 
                 <form method="POST" action="/logout" class="d-flex align-items-center gap-3 mb-0">

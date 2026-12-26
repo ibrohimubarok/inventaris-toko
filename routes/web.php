@@ -25,4 +25,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/stock/in', [StockMovementController::class, 'storeIn'])->name('stock.in.store');
     Route::get('/stock/out', [StockMovementController::class, 'createOut'])->name('stock.out.create');
     Route::post('/stock/out', [StockMovementController::class, 'storeOut'])->name('stock.out.store');
+    Route::get('/stock/history', [StockMovementController::class, 'index'])->name('stock.history');
 });

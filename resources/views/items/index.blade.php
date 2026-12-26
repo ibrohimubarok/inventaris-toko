@@ -19,7 +19,7 @@
                         <th>Kategori</th>
                         <th class="text-end">Harga</th>
                         <th class="text-end">Stok</th>
-                        <th style="width: 160px;">Aksi</th>
+                        <th style="width: 280px;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -37,11 +37,17 @@
                                 @endif
                             </td>
                             <td>
+                                <a href="{{ route('stock.in.create', ['item' => $item->id]) }}"
+                                       class="btn btn-sm btn-success">Masuk</a>
+                                @if ($item->stock > 0)
+                                    <a href="{{ route('stock.out.create', ['item' => $item->id]) }}"
+                                        class="btn btn-sm btn-outline-danger">Keluar</a>
+                                @endif
                                 <a href="{{ route('items.edit', $item) }}" class="btn btn-sm btn-warning">Ubah</a>
 
                                 <form action="{{ route('items.destroy', $item) }}" method="POST"
-                                      class="d-inline"
-                                      onsubmit="return confirm('Hapus barang {{ $item->name }}?')">
+                                        class="d-inline"
+                                        onsubmit="return confirm('Hapus barang {{ $item->name }}?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-danger">Hapus</button>

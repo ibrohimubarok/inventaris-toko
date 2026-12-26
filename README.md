@@ -85,9 +85,9 @@ Buka `http://127.0.0.1:8000` di browser.
 - [x] Tahap 1: Setup proyek Laravel dan koneksi database
 - [x] Tahap 2: Login admin (autentikasi dan middleware)
 - [x] Tahap 3: CRUD kategori
-- [ ] Tahap 4: CRUD barang
-- [ ] Tahap 5: Stok masuk dan keluar
-- [ ] Tahap 6: Laporan stok menipis
+- [x] Tahap 4: CRUD barang
+- [x] Tahap 5: Stok masuk dan keluar
+- [x] Tahap 6: Laporan stok menipis
 
 ## Struktur Folder Penting
  

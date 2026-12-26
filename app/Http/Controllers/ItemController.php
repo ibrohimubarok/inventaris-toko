@@ -96,6 +96,11 @@ class ItemController extends Controller
      */
     public function destroy(Item $item)
     {
+        if ($item->stockMovements()->exists()) {
+            return redirect()->route('items.index')
+                ->with('error', 'Barang tidak bisa dihapus karena sudah memiliki riwayat stok.');
+        }
+
         $item->delete();
 
         return redirect()->route('items.index')

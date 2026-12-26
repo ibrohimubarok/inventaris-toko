@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Item;
+use App\Models\StockMovement;
 
 class StockMovementController extends Controller
 {
@@ -54,5 +55,12 @@ class StockMovementController extends Controller
         }
 
         return redirect()->route('items.index')->with('success', $message);
+    }
+
+    public function index()
+    {
+        $movements = StockMovement::with('item')->latest()->paginate(20);
+
+        return view('stock.history', compact('movements'));
     }
 }

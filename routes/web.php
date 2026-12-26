@@ -7,6 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\DashboardController;
 
 
 Route::get('/', function () {
@@ -28,4 +29,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/stock/out', [StockMovementController::class, 'storeOut'])->name('stock.out.store');
     Route::get('/stock/history', [StockMovementController::class, 'index'])->name('stock.history');
     Route::get('/reports/low-stock', [ReportController::class, 'lowStock'])->name('reports.low-stock');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });

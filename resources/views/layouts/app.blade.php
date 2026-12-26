@@ -37,6 +37,10 @@
                         <a class="nav-link {{ request()->routeIs('stock.history') ? 'active' : '' }}"
                            href="{{ route('stock.history') }}">Riwayat</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}"
+                           href="{{ route('reports.low-stock') }}">Laporan</a>
+                    </li>
                 </ul>
 
                 <form method="POST" action="/logout" class="d-flex align-items-center gap-3 mb-0">

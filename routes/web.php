@@ -23,4 +23,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('items', ItemController::class)->except(['show']);
     Route::get('/stock/in', [StockMovementController::class, 'createIn'])->name('stock.in.create');
     Route::post('/stock/in', [StockMovementController::class, 'storeIn'])->name('stock.in.store');
+    Route::get('/stock/out', [StockMovementController::class, 'createOut'])->name('stock.out.create');
+    Route::post('/stock/out', [StockMovementController::class, 'storeOut'])->name('stock.out.store');
 });

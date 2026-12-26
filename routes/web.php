@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\StockMovementController;
 
 
 Route::get('/', function () {
@@ -20,4 +21,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('items', ItemController::class)->except(['show']);
+    Route::get('/stock/in', [StockMovementController::class, 'createIn'])->name('stock.in.create');
+    Route::post('/stock/in', [StockMovementController::class, 'storeIn'])->name('stock.in.store');
 });

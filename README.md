@@ -1,15 +1,16 @@
 # Sistem Inventaris Toko Kecil
 
-Aplikasi web sederhana untuk mengelola stok barang di toko kecil, dibangun dengan **PHP** dan **Laravel**.
+Aplikasi web sederhana untuk mengelola stok barang di toko kecil, dibangun dengan **PHP** dan **Laravel**. Proyek ini dibuat bertahap sebagai bahan belajar Laravel.
 
 ## Fitur
 
-- Login admin
-- CRUD kategori
-- CRUD barang
-- Pencatatan stok masuk
-- Pencatatan stok keluar
-- Laporan barang dengan stok menipis
+- Login dan logout admin, dengan halaman yang dilindungi middleware
+- Dashboard berisi ringkasan jumlah barang, kategori, barang stok menipis, dan aktivitas stok terbaru
+- CRUD kategori (kategori yang masih dipakai barang tidak bisa dihapus)
+- CRUD barang, terhubung ke kategori
+- Pencatatan stok masuk dan stok keluar, stok tidak bisa menjadi minus
+- Riwayat seluruh pergerakan stok
+- Laporan barang dengan stok menipis, dengan filter kategori dan tombol cetak (bisa disimpan sebagai PDF)
 
 ## Teknologi
 
@@ -17,6 +18,7 @@ Aplikasi web sederhana untuk mengelola stok barang di toko kecil, dibangun denga
 |---|---|
 | Bahasa | PHP 8.2+ |
 | Framework | Laravel |
+| Tampilan | Blade dan Bootstrap 5 (lewat CDN) |
 | Database | MySQL |
 | Dependency manager | Composer |
 
@@ -25,11 +27,14 @@ Kedua API gratis dan tidak membutuhkan API key.
 
 ## Menjalankan Proyek
 
-Prasyarat: PHP 8.2 atau lebih baru, Composer, MySQL.
+- PHP 8.2 atau lebih baru
+- Composer
+- MySQL (bisa lewat XAMPP atau Laragon)
+- Git
 
 1. Clone repositori ini:
 ```bash
-git clone https://github.com/USERNAME/inventaris-toko.git
+git clone https://github.com/ibrohimubarok/inventaris-toko.git
 cd inventaris-toko
 ```
  
@@ -63,8 +68,14 @@ DB_PASSWORD=
 ```bash
 php artisan migrate
 ```
+
+7. Buat akun admin:
  
-7. Jalankan server pengembangan:
+   ```bash
+   php artisan db:seed --class=AdminSeeder
+   ```
+ 
+8. Jalankan server pengembangan:
 ```bash
 php artisan serve
 ```
@@ -73,21 +84,12 @@ Buka `http://127.0.0.1:8000` di browser.
 
 ## Rencana Struktur Database
  
-| Tabel | Fungsi |
-|---|---|
-| `users` | Akun admin untuk login |
-| `categories` | Kategori barang |
-| `items` | Data barang dan jumlah stok |
-| `stock_movements` | Riwayat stok masuk dan keluar |
-
-## Roadmap
-
-- [x] Tahap 1: Setup proyek Laravel dan koneksi database
-- [x] Tahap 2: Login admin (autentikasi dan middleware)
-- [x] Tahap 3: CRUD kategori
-- [x] Tahap 4: CRUD barang
-- [x] Tahap 5: Stok masuk dan keluar
-- [x] Tahap 6: Laporan stok menipis
+| Tabel | Fungsi | Kolom utama |
+|---|---|---|
+| `users` | Akun admin untuk login | `name`, `email`, `password` |
+| `categories` | Kategori barang | `name` (unik), `description` |
+| `items` | Data barang dan saldo stok | `category_id`, `code` (unik), `name`, `price`, `stock`, `min_stock` |
+| `stock_movements` | Riwayat stok masuk dan keluar | `item_id`, `type` (`in`/`out`), `quantity`, `note` |
 
 ## Struktur Folder Penting
  
@@ -102,3 +104,15 @@ inventaris-toko/
 ├── routes/web.php          # Daftar URL aplikasi
 └── .env                    # Konfigurasi lokal (jangan di-commit)
 ```
+
+## Pengembangan Lanjutan
+ 
+Ide yang belum dikerjakan:
+ 
+- [ ] Barang nonaktif atau soft delete, untuk barang yang sudah tidak dijual
+- [ ] Pencarian barang
+- [ ] Pesan validasi berbahasa Indonesia
+- [ ] Filter riwayat stok berdasarkan tanggal dan barang
+- [ ] Ekspor laporan ke Excel
+- [ ] Beberapa peran pengguna (admin dan staf)
+- [ ] Pengujian otomatis (feature test)
